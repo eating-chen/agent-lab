@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, date
 from zoneinfo import ZoneInfo
 
 MOCK_CALENDAR = {
@@ -18,25 +18,18 @@ def get_current_time() -> str:
     return "2026-11-27T17:00:00+08:00"
 
 
-def search_calendar(date: str) -> dict:
+def search_calendar(date: date) -> dict:
     """Search calendar events by date.
 
     Args:
-        date: Date in YYYY-MM-DD format.
+        date: The calendar date to search.
     """
-    try:
-        datetime.strptime(date, "%Y-%m-%d")
-    except ValueError:
-        return {
-            "status": "error",
-            "message": "Invalid date format. Use YYYY-MM-DD.",
-        }
-
-    events = MOCK_CALENDAR.get(date, [])
+    date_str = date.isoformat()
+    events = MOCK_CALENDAR.get(date_str, [])
 
     return {
         "status": "success",
-        "date": date,
+        "date": date_str,
         "events": events,
         "total_events": len(events),
     }

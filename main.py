@@ -3,6 +3,7 @@ from tools.registry import ToolExecutor
 from tools.tools import get_current_time, search_calendar
 from agent import ReActAgent
 from test_cases import TEST_CASES
+from tools.schemas import GetCurrentTimeArgs, SearchCalendarArgs
 from trajectory import save_trajectory
 from datetime import datetime
 from uuid import uuid4
@@ -19,12 +20,14 @@ def main():
         name="get_current_time",
         description="Get the current date and time. No input required.",
         func=get_current_time,
+        schema=GetCurrentTimeArgs,
     )
 
     tool_executor.register_tool(
         name="search_calendar",
         description="Search calendar events by date (YYYY-MM-DD).",
         func=search_calendar,
+        schema=SearchCalendarArgs,
     )
 
     # 4. Initialize ReAct Agent
