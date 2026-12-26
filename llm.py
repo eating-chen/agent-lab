@@ -2,6 +2,7 @@ import os
 from openai import OpenAI
 from dotenv import load_dotenv
 from typing import List, Dict
+from openai.types.chat import ChatCompletionMessage
 
 
 load_dotenv()
@@ -45,6 +46,21 @@ class HelloAgentsLLM:
         except Exception as e:
             print(f"❌ error: {e}")
             return None
+
+    def chat(self, messages: list[dict], tools: list[dict] | None = None, temperature: float = 0) -> ChatCompletionMessage:
+        """
+        Chat with LLM
+        """
+        print(f"🧠 use {self.model} model...")
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            tools=tools,
+            temperature=temperature,
+            stream=False,
+        )
+        return response.choices[0].message
+
 
 if __name__ == '__main__':
     try:

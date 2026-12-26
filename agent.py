@@ -1,4 +1,4 @@
-from config import REACT_PROMPT_TEMPLATE
+from config import BASE_SYSTEM_PROMPT, REACT_PROMPT_TEMPLATE
 from llm import HelloAgentsLLM
 from tools.registry import ToolExecutor
 import re, json
@@ -33,7 +33,10 @@ class ReActAgent:
                 history=history_str
             )
 
-            messages = [{"role": "user", "content": prompt}]
+            messages = [
+                {"role": "system", "content": BASE_SYSTEM_PROMPT},
+                {"role": "user", "content": prompt}
+            ]
             response_text = self.llm_client.think(messages=messages)
             step_record = {
                 "step": current_step,
